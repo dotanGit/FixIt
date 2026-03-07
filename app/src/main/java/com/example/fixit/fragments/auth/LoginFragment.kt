@@ -1,4 +1,4 @@
-package com.example.students_dynamic_list.features.LoginAndRegister
+package com.example.fixit.fragments.auth
 
 import android.os.Bundle
 import android.util.Patterns
@@ -7,9 +7,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
-import com.example.students_dynamic_list.R
-import com.example.students_dynamic_list.databinding.FragmentLoginBinding
-import com.example.students_dynamic_list.data.models.Model
+import com.example.fixit.R
+import com.example.fixit.databinding.FragmentLoginBinding
+import com.example.fixit.data.models.Model
 
 class LoginFragment : Fragment() {
 

@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="24dp"
-    tools:context=".features.LoginAndRegister.LoginFragment">
+    tools:context=".fragments.auth.LoginFragment">
 
     <TextView
         android:id="@+id/title_text"

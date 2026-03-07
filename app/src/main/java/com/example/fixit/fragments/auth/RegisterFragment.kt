@@ -1,4 +1,4 @@
-package com.example.students_dynamic_list.features.LoginAndRegister
+package com.example.fixit.fragments.auth
 
 import android.os.Bundle
 import android.util.Patterns
@@ -9,12 +9,12 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.example.students_dynamic_list.R
-import com.example.students_dynamic_list.databinding.FragmentRegisterBinding
-import com.example.students_dynamic_list.data.models.Model
-import com.example.students_dynamic_list.data.repository.avatars.DiceBearRepository
-import com.example.students_dynamic_list.model.User.User
-import com.example.students_dynamic_list.data.repository.users.UserRepository
+import com.example.fixit.R
+import com.example.fixit.databinding.FragmentRegisterBinding
+import com.example.fixit.data.models.Model
+import com.example.fixit.data.repository.avatars.DiceBearRepository
+import com.example.fixit.model.user.User
+import com.example.fixit.data.repository.users.UserRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

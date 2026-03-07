@@ -1,8 +1,8 @@
-package com.example.students_dynamic_list.data.models
+package com.example.fixit.data.models
 
 import android.content.Context
 import android.net.Uri
-import com.example.students_dynamic_list.base.AuthCompletion
+import com.example.fixit.base.AuthCompletion
 
 class Model private constructor() {
 

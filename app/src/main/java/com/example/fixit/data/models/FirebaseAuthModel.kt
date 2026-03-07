@@ -1,7 +1,7 @@
-package com.example.students_dynamic_list.data.models
+package com.example.fixit.data.models
 
 import android.util.Log
-import com.example.students_dynamic_list.base.AuthCompletion
+import com.example.fixit.base.AuthCompletion
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
