@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".features.post.postFeed.PostFeedFragment">
+    tools:context=".fragments.post.postFeed.PostFeedFragment">
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/filter_chip_group"

@@ -2,11 +2,11 @@ package com.example.fixit.adapter
 
 import android.view.View
 import androidx.recyclerview.widget.RecyclerView
-import com.example.fixit.databinding.PostRowLayoutBinding
-import com.example.fixit.model.post.Post
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.example.fixit.R
+import com.example.fixit.databinding.PostRowLayoutBinding
+import com.example.fixit.model.post.Post
 import com.example.fixit.base.toRelativeTimeString
 import com.example.fixit.base.PostUtils
 
@@ -80,4 +80,6 @@ class PostViewHolder(
         binding.postStatusBadge.chipBackgroundColor =
             android.content.res.ColorStateList.valueOf(statusColor)
     }
+
 }
+

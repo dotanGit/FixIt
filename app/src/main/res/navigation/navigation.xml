@@ -37,4 +37,62 @@
             app:popUpToInclusive="true" />
     </fragment>
 
+    <!-- Main Feed (Post Feed) -->
+    <fragment
+        android:id="@+id/postFeedFragment"
+        android:name="com.example.fixit.fragments.post.postFeed.PostFeedFragment"
+        android:label="Feed"
+        tools:layout="@layout/fragment_post_feed">
+        <action
+            android:id="@+id/action_postFeedFragment_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
+        <action
+            android:id="@+id/action_postFeedFragment_to_addPostFragment"
+            app:destination="@id/addPostFragment" />
+    </fragment>
+
+    <!-- Add Post -->
+    <fragment
+        android:id="@+id/addPostFragment"
+        android:name="com.example.fixit.fragments.post.addPost.AddPostFragment"
+        android:label="New Post"
+        tools:layout="@layout/fragment_add_post" />
+
+    <!-- Global action for Add Post (accessible from menu) -->
+    <action
+        android:id="@+id/action_global_addPostFragment"
+        app:destination="@id/addPostFragment" />
+
+    <!-- Global action for User Details (accessible from menu) -->
+    <action
+        android:id="@+id/action_global_userDetailFragment"
+        app:destination="@id/userDetailFragment" />
+
+    <!-- Post Detail -->
+    <fragment
+        android:id="@+id/postDetailFragment"
+        android:name="com.example.fixit.fragments.post.postDetails.PostDetailFragment"
+        android:label="Post"
+        tools:layout="@layout/fragment_post_detail">
+        <argument
+            android:name="postId"
+            android:defaultValue=""
+            app:argType="string" />
+        <action
+            android:id="@+id/action_postDetailFragment_to_editPostFragment"
+            app:destination="@id/editPostFragment" />
+    </fragment>
+
+    <!-- Edit Post -->
+    <fragment
+        android:id="@+id/editPostFragment"
+        android:name="com.example.fixit.fragments.post.editPost.EditPostFragment"
+        android:label="Edit Post"
+        tools:layout="@layout/fragment_edit_post">
+        <argument
+            android:name="postId"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
 </navigation>
