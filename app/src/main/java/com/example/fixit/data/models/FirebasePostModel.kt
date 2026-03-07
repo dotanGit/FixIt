@@ -1,11 +1,11 @@
-package com.example.students_dynamic_list.data.models
+package com.example.fixit.data.models
 
 import android.content.ContentValues
 import android.util.Log
-import com.example.students_dynamic_list.base.Completion
-import com.example.students_dynamic_list.base.PostCompletion
-import com.example.students_dynamic_list.base.PostsCompletion
-import com.example.students_dynamic_list.model.Post.Post
+import com.example.fixit.base.Completion
+import com.example.fixit.base.PostCompletion
+import com.example.fixit.base.PostsCompletion
+import com.example.fixit.model.post.Post
 import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.firestore

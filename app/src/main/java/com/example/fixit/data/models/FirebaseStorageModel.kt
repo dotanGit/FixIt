@@ -1,4 +1,4 @@
-package com.example.students_dynamic_list.data.models
+package com.example.fixit.data.models
 
 import android.content.ContentValues.TAG
 import android.content.Context

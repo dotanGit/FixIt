@@ -1,8 +1,8 @@
-package com.example.students_dynamic_list.data.models
+package com.example.fixit.data.models
 
-import com.example.students_dynamic_list.base.CommentsCompletion
-import com.example.students_dynamic_list.base.Completion
-import com.example.students_dynamic_list.model.Comment.Comment
+import com.example.fixit.base.CommentsCompletion
+import com.example.fixit.base.Completion
+import com.example.fixit.model.comment.Comment
 import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.firestore
