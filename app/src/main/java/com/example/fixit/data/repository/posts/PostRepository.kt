@@ -83,7 +83,7 @@ class PostRepository private constructor(){
         postModel.deleteAllCommentsForPost(postId) {
             postModel.deletePost(postId) {
                 executor.execute {
-//                    database.commentDao.deleteCommentsForPost(postId)
+                    database.commentDao.deleteCommentsForPost(postId)
 
                     val post = database.postDao.getPostById(postId)
                     post?.let {
