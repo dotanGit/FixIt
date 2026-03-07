@@ -10,5 +10,5 @@ import com.example.fixit.model.user.User
 abstract class AppLocalDbRepository: RoomDatabase() {
     abstract val postDao: PostDao
     abstract val commentDao: CommentDao
-//    abstract val userDao: UserDao
+    abstract val userDao: UserDao
 }
