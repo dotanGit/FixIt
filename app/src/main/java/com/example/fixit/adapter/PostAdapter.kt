@@ -28,3 +28,4 @@ class PostAdapter(
         return posts.size
     }
 }
+

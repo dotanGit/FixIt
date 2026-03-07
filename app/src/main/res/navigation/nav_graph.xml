@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.fixit.fragments.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_postFeedFragment"
+            app:destination="@id/postFeedFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.fixit.fragments.auth.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register">
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_registerFragment_to_postFeedFragment"
+            app:destination="@id/postFeedFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Main Feed (Post Feed) -->
+    <fragment
+        android:id="@+id/postFeedFragment"
+        android:name="com.example.fixit.fragments.post.postFeed.PostFeedFragment"
+        android:label="Feed"
+        tools:layout="@layout/fragment_post_feed">
+        <action
+            android:id="@+id/action_postFeedFragment_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
+        <action
+            android:id="@+id/action_postFeedFragment_to_addPostFragment"
+            app:destination="@id/addPostFragment" />
+    </fragment>
+
+    <!-- Add Post -->
+    <fragment
+        android:id="@+id/addPostFragment"
+        android:name="com.example.fixit.fragments.post.addPost.AddPostFragment"
+        android:label="New Post"
+        tools:layout="@layout/fragment_add_post" />
+
+    <!-- Global action for Add Post (accessible from menu) -->
+    <action
+        android:id="@+id/action_global_addPostFragment"
+        app:destination="@id/addPostFragment" />
+
+    <!-- Global action for User Details (accessible from menu) -->
+    <action
+        android:id="@+id/action_global_userDetailFragment"
+        app:destination="@id/userDetailFragment" />
+
+    <!-- Post Detail -->
+    <fragment
+        android:id="@+id/postDetailFragment"
+        android:name="com.example.fixit.fragments.post.postDetails.PostDetailFragment"
+        android:label="Post"
+        tools:layout="@layout/fragment_post_detail">
+        <argument
+            android:name="postId"
+            android:defaultValue=""
+            app:argType="string" />
+        <action
+            android:id="@+id/action_postDetailFragment_to_editPostFragment"
+            app:destination="@id/editPostFragment" />
+    </fragment>
+
+    <!-- Edit Post -->
+    <fragment
+        android:id="@+id/editPostFragment"
+        android:name="com.example.fixit.fragments.post.editPost.EditPostFragment"
+        android:label="Edit Post"
+        tools:layout="@layout/fragment_edit_post">
+        <argument
+            android:name="postId"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <!-- User Detail -->
+    <fragment
+        android:id="@+id/userDetailFragment"
+        android:name="com.example.fixit.fragments.user.userDetails.UserDetailFragment"
+        android:label="User Info"
+        tools:layout="@layout/fragment_user_detail">
+        <action
+            android:id="@+id/action_userDetailFragment_to_editUserFragment"
+            app:destination="@id/editUserFragment" />
+        <action
+            android:id="@+id/action_userDetailFragment_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
+    </fragment>
+
+    <!-- Edit User -->
+    <fragment
+        android:id="@+id/editUserFragment"
+        android:name="com.example.fixit.fragments.user.editUser.EditUserFragment"
+        android:label="Edit Profile"
+        tools:layout="@layout/fragment_edit_user" />
+
+</navigation>
