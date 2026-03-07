@@ -95,4 +95,25 @@
             app:argType="string" />
     </fragment>
 
+    <!-- User Detail -->
+    <fragment
+        android:id="@+id/userDetailFragment"
+        android:name="com.example.fixit.fragments.user.userDetails.UserDetailFragment"
+        android:label="User Info"
+        tools:layout="@layout/fragment_user_detail">
+        <action
+            android:id="@+id/action_userDetailFragment_to_editUserFragment"
+            app:destination="@id/editUserFragment" />
+        <action
+            android:id="@+id/action_userDetailFragment_to_postDetailFragment"
+            app:destination="@id/postDetailFragment" />
+    </fragment>
+
+    <!-- Edit User -->
+    <fragment
+        android:id="@+id/editUserFragment"
+        android:name="com.example.fixit.fragments.user.editUser.EditUserFragment"
+        android:label="Edit Profile"
+        tools:layout="@layout/fragment_edit_user" />
+
 </navigation>
