@@ -22,6 +22,7 @@ class PostFeedFragment : Fragment() {
     private lateinit var adapter: PostAdapter
     private var showOnlyMyPosts = false
     private var selectedStatus: String? = null
+    private var selectedSort: String = "NEWEST"
     private val viewModel: PostsFeedViewModel by viewModels()
 
     override fun onCreateView(
@@ -75,6 +76,15 @@ class PostFeedFragment : Fragment() {
             selectedStatus = statusValues[position]
             applyFilter()
         }
+
+        val sortOptions = listOf("Newest", "Oldest", "Most Commented")
+        val sortValues = listOf("NEWEST", "OLDEST", "MOST_COMMENTED")
+        val sortAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, sortOptions)
+        binding?.sortFilterDropdown?.setAdapter(sortAdapter)
+        binding?.sortFilterDropdown?.setOnItemClickListener { _, _, position, _ ->
+            selectedSort = sortValues[position]
+            applyFilter()
+        }
     }
 
     private fun observePosts() {
@@ -101,6 +111,12 @@ class PostFeedFragment : Fragment() {
 
         if (selectedStatus != null) {
             result = result.filter { it.status == selectedStatus }
+        }
+
+        result = when (selectedSort) {
+            "OLDEST" -> result.sortedBy { it.timestamp }
+            "MOST_COMMENTED" -> result.sortedByDescending { it.commentCount }
+            else -> result.sortedByDescending { it.timestamp }
         }
 
         filteredPosts.addAll(result)
