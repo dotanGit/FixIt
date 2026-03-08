@@ -19,7 +19,8 @@ data class Post(
     var userType: String = "CUSTOMER",
     val lastUpdated: Long?,
     var profileImageUrl: String? = null,
-    var status: String = "WAITING"
+    var status: String = "WAITING",
+    var category: String = "GENERAL"
 ) {
     companion object {
 
@@ -38,6 +39,7 @@ data class Post(
         const val LAST_UPDATED_KEY = "lastUpdated"
         const val PROFILE_IMAGE_URL_KEY = "profileImageUrl"
         const val STATUS_KEY = "status"
+        const val CATEGORY_KEY = "category"
 
 
         fun fromJson(json: Map<String, Any?>): Post {
@@ -55,6 +57,7 @@ data class Post(
 
             val profileImageUrl = json[PROFILE_IMAGE_URL_KEY] as String?
             val status = json[STATUS_KEY] as? String ?: "WAITING"
+            val category = json[CATEGORY_KEY] as? String ?: "GENERAL"
 
             return Post(
                 id = id,
@@ -67,7 +70,8 @@ data class Post(
                 userType = userType,
                 lastUpdated = lastUpdatedLong,
                 profileImageUrl = profileImageUrl,
-                status = status
+                status = status,
+                category = category
             )
         }
 
@@ -85,7 +89,8 @@ data class Post(
             USER_TYPE_KEY to userType,
             LAST_UPDATED_KEY to FieldValue.serverTimestamp(),
             PROFILE_IMAGE_URL_KEY to profileImageUrl,
-            STATUS_KEY to status
+            STATUS_KEY to status,
+            CATEGORY_KEY to category
         )
 }
 

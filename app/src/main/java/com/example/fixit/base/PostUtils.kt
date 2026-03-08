@@ -18,6 +18,32 @@ object PostUtils {
             ?.apply()
     }
 
+    val CATEGORY_LABELS = listOf(
+        "General",
+        "Electrical",
+        "Plumbing",
+        "Software",
+        "Other"
+    )
+
+    val CATEGORY_VALUES = listOf(
+        "GENERAL",
+        "ELECTRICAL",
+        "PLUMBING",
+        "SOFTWARE",
+        "OTHER"
+    )
+
+    fun getCategoryValue(selectedLabel: String?): String {
+        val index = CATEGORY_LABELS.indexOf(selectedLabel ?: CATEGORY_LABELS[0])
+        return if (index >= 0) CATEGORY_VALUES[index] else "GENERAL"
+    }
+
+    fun getLabelForCategory(categoryValue: String?): String {
+        val index = CATEGORY_VALUES.indexOf(categoryValue)
+        return if (index >= 0) CATEGORY_LABELS[index] else CATEGORY_LABELS[0]
+    }
+
     val STATUS_LABELS = listOf(
         "Waiting for Response",
         "In Progress",

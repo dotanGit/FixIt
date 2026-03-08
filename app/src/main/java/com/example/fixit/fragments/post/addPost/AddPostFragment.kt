@@ -71,6 +71,7 @@ class AddPostFragment : Fragment() {
 
         setHasOptionsMenu(true)
         setupStatusDropdown()
+        setupCategoryDropdown()
         setupClickListeners()
         loadUserType()
         return binding?.root
@@ -101,6 +102,20 @@ class AddPostFragment : Fragment() {
 
     private fun getSelectedStatus(): String {
         return PostUtils.getStatusValue(binding?.postStatusInput?.text?.toString())
+    }
+
+    private fun setupCategoryDropdown() {
+        val adapter = ArrayAdapter(
+            requireContext(),
+            R.layout.simple_dropdown_item_1line,
+            PostUtils.CATEGORY_LABELS
+        )
+        binding?.postCategoryInput?.setAdapter(adapter)
+        binding?.postCategoryInput?.setText(PostUtils.CATEGORY_LABELS[0], false)
+    }
+
+    private fun getSelectedCategory(): String {
+        return PostUtils.getCategoryValue(binding?.postCategoryInput?.text?.toString())
     }
 
     private fun setupClickListeners() {
@@ -179,7 +194,7 @@ class AddPostFragment : Fragment() {
     }
 
     private fun savePost(userId: String, content: String) {
-        viewModel.createPost(userId, content, imageUrl, getSelectedStatus()) {
+        viewModel.createPost(userId, content, imageUrl, getSelectedStatus(), getSelectedCategory()) {
             showLoading(false)
             showSuccessDialog()
         }
