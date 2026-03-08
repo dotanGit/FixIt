@@ -89,6 +89,7 @@ class EditPostFragment : Fragment() {
         postId = args.postId
 
         setupStatusDropdown()
+        setupCategoryDropdown()
         setupClickListeners()
         loadPostData()
 
@@ -111,6 +112,19 @@ class EditPostFragment : Fragment() {
 
     private fun getSelectedStatus(): String {
         return PostUtils.getStatusValue(binding?.postStatusInput?.text?.toString())
+    }
+
+    private fun setupCategoryDropdown() {
+        val adapter = ArrayAdapter(
+            requireContext(),
+            R.layout.simple_dropdown_item_1line,
+            PostUtils.CATEGORY_LABELS
+        )
+        binding?.postCategoryInput?.setAdapter(adapter)
+    }
+
+    private fun getSelectedCategory(): String {
+        return PostUtils.getCategoryValue(binding?.postCategoryInput?.text?.toString())
     }
 
     private fun setupClickListeners() {
@@ -159,6 +173,9 @@ class EditPostFragment : Fragment() {
 
         // Pre-fill status dropdown from post's current status
         binding?.postStatusInput?.setText(PostUtils.getLabelForValue(post.status), false)
+
+        // Pre-fill category dropdown from post's current category
+        binding?.postCategoryInput?.setText(PostUtils.getLabelForCategory(post.category), false)
 
         // Set image if available
         imageUrl = post.imageUrl
@@ -285,6 +302,7 @@ class EditPostFragment : Fragment() {
         post.content = content
         post.imageUrl = imageUrl
         post.status = getSelectedStatus()
+        post.category = getSelectedCategory()
 
         // Save to Firebase
         viewModel.updatePost(post) {

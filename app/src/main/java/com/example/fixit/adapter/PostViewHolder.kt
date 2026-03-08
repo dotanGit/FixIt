@@ -79,6 +79,9 @@ class PostViewHolder(
         binding.postStatusBadge.text = statusLabel
         binding.postStatusBadge.chipBackgroundColor =
             android.content.res.ColorStateList.valueOf(statusColor)
+
+        // Set category badge
+        binding.postCategoryBadge.text = PostUtils.getLabelForCategory(post.category)
     }
 
 }

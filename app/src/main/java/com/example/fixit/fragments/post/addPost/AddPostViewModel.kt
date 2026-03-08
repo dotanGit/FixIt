@@ -25,6 +25,7 @@ class AddPostViewModel : ViewModel() {
         content: String,
         imageUrl: String?,
         status: String,
+        category: String,
         callback: Completion
     ) {
         UserRepository.shared.getUserById(userId) { userProfile ->
@@ -40,7 +41,8 @@ class AddPostViewModel : ViewModel() {
                 userType = userProfile?.userType ?: "CUSTOMER",
                 lastUpdated = null,
                 profileImageUrl = userProfile?.profileImageUrl,
-                status = status
+                status = status,
+                category = category
             )
             PostRepository.shared.addPost(post, callback)
         }

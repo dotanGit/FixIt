@@ -123,6 +123,22 @@
             app:layout_constraintTop_toBottomOf="@+id/post_comment_count"
             tools:text="Waiting for Response" />
 
+        <com.google.android.material.chip.Chip
+            android:id="@+id/post_category_badge"
+            style="@style/Widget.Material3.Chip.Assist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginStart="8dp"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:chipMinHeight="28dp"
+            app:chipStrokeWidth="0dp"
+            app:chipBackgroundColor="?attr/colorSecondaryContainer"
+            app:layout_constraintStart_toEndOf="@+id/post_status_badge"
+            app:layout_constraintTop_toBottomOf="@+id/post_comment_count"
+            tools:text="Electrical" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </com.google.android.material.card.MaterialCardView>

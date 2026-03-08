@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.fixit.adapter.PostAdapter
 import com.example.fixit.databinding.FragmentPostFeedBinding
+import com.example.fixit.base.PostUtils
 import com.example.fixit.data.models.Model
 import com.example.fixit.model.post.Post
 
@@ -22,6 +23,7 @@ class PostFeedFragment : Fragment() {
     private lateinit var adapter: PostAdapter
     private var showOnlyMyPosts = false
     private var selectedStatus: String? = null
+    private var selectedCategory: String? = null
     private var selectedSort: String = "NEWEST"
     private val viewModel: PostsFeedViewModel by viewModels()
 
@@ -77,6 +79,15 @@ class PostFeedFragment : Fragment() {
             applyFilter()
         }
 
+        val categoryOptions = listOf("All") + PostUtils.CATEGORY_LABELS
+        val categoryValues = listOf(null) + PostUtils.CATEGORY_VALUES
+        val categoryAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, categoryOptions)
+        binding?.categoryFilterDropdown?.setAdapter(categoryAdapter)
+        binding?.categoryFilterDropdown?.setOnItemClickListener { _, _, position, _ ->
+            selectedCategory = categoryValues[position]
+            applyFilter()
+        }
+
         val sortOptions = listOf("Newest", "Oldest", "Most Commented")
         val sortValues = listOf("NEWEST", "OLDEST", "MOST_COMMENTED")
         val sortAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, sortOptions)
@@ -111,6 +122,10 @@ class PostFeedFragment : Fragment() {
 
         if (selectedStatus != null) {
             result = result.filter { it.status == selectedStatus }
+        }
+
+        if (selectedCategory != null) {
+            result = result.filter { it.category == selectedCategory }
         }
 
         result = when (selectedSort) {
