@@ -1,5 +1,6 @@
 package com.example.fixit.data.networking
 
+import com.example.fixit.base.RemoteConfigManager
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -8,13 +9,9 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 class ProfanityAuthInterceptor(): Interceptor{
 
-    companion object{
-        private const val API_KEY = "JFyzFuSwc3fYWHctFU5Qz7medOg9Y6SSEyn2DlRb"
-    }
-
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request().newBuilder()
-            .addHeader("X-Api-Key", API_KEY)
+            .addHeader("X-Api-Key", RemoteConfigManager.getProfanityApiKey())
             .addHeader("accept", "application/json")
             .build()
         return chain.proceed(request)

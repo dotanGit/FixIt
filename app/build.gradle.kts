@@ -56,6 +56,7 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.storage)
+    implementation(libs.firebase.config)
 
     implementation(libs.androidx.room.runtime)
     kapt(libs.androidx.room.compiler)
