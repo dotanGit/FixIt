@@ -4,11 +4,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.fixit.R
 import com.example.fixit.adapter.PostAdapter
 import com.example.fixit.databinding.FragmentPostFeedBinding
 import com.example.fixit.data.models.Model
@@ -21,6 +21,7 @@ class PostFeedFragment : Fragment() {
     private var filteredPosts = mutableListOf<Post>()
     private lateinit var adapter: PostAdapter
     private var showOnlyMyPosts = false
+    private var selectedStatus: String? = null
     private val viewModel: PostsFeedViewModel by viewModels()
 
     override fun onCreateView(
@@ -38,36 +39,40 @@ class PostFeedFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        // Setup RecyclerView
         val layout = LinearLayoutManager(requireContext())
         binding?.postsRecyclerView?.layoutManager = layout
         binding?.postsRecyclerView?.setHasFixedSize(false)
 
-        // Setup adapter
         adapter = PostAdapter(filteredPosts) { post ->
             onPostClicked(post)
         }
         binding?.postsRecyclerView?.adapter = adapter
 
-        // Setup SwipeRefreshLayout
         binding?.swipeRefresh?.setOnRefreshListener {
             binding?.swipeRefresh?.isRefreshing = true
             refreshPosts()
         }
 
-        // Setup filter chips
-        setupFilterChips()
-
-        // Show spinner on initial load
+        setupDropdowns()
         showLoading(true)
-
-        // Observe posts from ViewModel
         observePosts()
     }
 
-    private fun setupFilterChips() {
-        binding?.filterChipGroup?.setOnCheckedStateChangeListener { _, checkedIds ->
-            showOnlyMyPosts = checkedIds.contains(R.id.chip_my_posts)
+    private fun setupDropdowns() {
+        val postsOptions = listOf("All Posts", "My Posts")
+        val postsAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, postsOptions)
+        binding?.postsFilterDropdown?.setAdapter(postsAdapter)
+        binding?.postsFilterDropdown?.setOnItemClickListener { _, _, position, _ ->
+            showOnlyMyPosts = position == 1
+            applyFilter()
+        }
+
+        val statusOptions = listOf("All", "Waiting", "In Progress", "Resolved", "Closed")
+        val statusValues = listOf(null, "WAITING", "IN_PROGRESS", "RESOLVED", "CLOSED")
+        val statusAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, statusOptions)
+        binding?.statusFilterDropdown?.setAdapter(statusAdapter)
+        binding?.statusFilterDropdown?.setOnItemClickListener { _, _, position, _ ->
+            selectedStatus = statusValues[position]
             applyFilter()
         }
     }
@@ -85,24 +90,27 @@ class PostFeedFragment : Fragment() {
     private fun applyFilter() {
         filteredPosts.clear()
 
+        var result = allPosts.toList()
+
         if (showOnlyMyPosts) {
-            // Get current user ID
             val currentUserId = Model.Companion.shared.getCurrentUserSync()?.uid
             if (currentUserId != null) {
-                filteredPosts.addAll(allPosts.filter { it.userId == currentUserId })
+                result = result.filter { it.userId == currentUserId }
             }
-        } else {
-            filteredPosts.addAll(allPosts)
         }
 
-        // Update empty state
+        if (selectedStatus != null) {
+            result = result.filter { it.status == selectedStatus }
+        }
+
+        filteredPosts.addAll(result)
+
         if (filteredPosts.isEmpty()) {
             showEmptyState()
         } else {
             hideEmptyState()
         }
 
-        // Notify adapter
         adapter.posts = filteredPosts
         adapter.notifyDataSetChanged()
     }
