@@ -4,18 +4,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.fixit.adapter.PostAdapter
 import com.example.fixit.databinding.FragmentPostFeedBinding
-import com.example.fixit.base.PostUtils
 import com.example.fixit.data.models.Model
 import com.example.fixit.model.post.Post
 
-class PostFeedFragment : Fragment() {
+class PostFeedFragment : Fragment(), FilterBottomSheet.FilterListener {
 
     private var binding: FragmentPostFeedBinding? = null
     private var allPosts = mutableListOf<Post>()
@@ -33,6 +31,7 @@ class PostFeedFragment : Fragment() {
     ): View? {
         binding = FragmentPostFeedBinding.inflate(inflater, container, false)
         setupRecyclerView()
+        setupFilterButton()
         return binding?.root
     }
 
@@ -46,9 +45,7 @@ class PostFeedFragment : Fragment() {
         binding?.postsRecyclerView?.layoutManager = layout
         binding?.postsRecyclerView?.setHasFixedSize(false)
 
-        adapter = PostAdapter(filteredPosts) { post ->
-            onPostClicked(post)
-        }
+        adapter = PostAdapter(filteredPosts) { post -> onPostClicked(post) }
         binding?.postsRecyclerView?.adapter = adapter
 
         binding?.swipeRefresh?.setOnRefreshListener {
@@ -56,45 +53,65 @@ class PostFeedFragment : Fragment() {
             refreshPosts()
         }
 
-        setupDropdowns()
         showLoading(true)
         observePosts()
     }
 
-    private fun setupDropdowns() {
-        val postsOptions = listOf("All Posts", "My Posts")
-        val postsAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, postsOptions)
-        binding?.postsFilterDropdown?.setAdapter(postsAdapter)
-        binding?.postsFilterDropdown?.setOnItemClickListener { _, _, position, _ ->
-            showOnlyMyPosts = position == 1
-            applyFilter()
+    private fun setupFilterButton() {
+        binding?.btnFilter?.setOnClickListener {
+            val sheet = FilterBottomSheet().apply {
+                listener = this@PostFeedFragment
+                initialShowOnlyMyPosts = showOnlyMyPosts
+                initialSelectedStatus = selectedStatus
+                initialSelectedCategory = selectedCategory
+                initialSelectedSort = selectedSort
+            }
+            sheet.show(parentFragmentManager, "FilterBottomSheet")
         }
+    }
 
-        val statusOptions = listOf("All", "Waiting", "In Progress", "Resolved", "Closed")
-        val statusValues = listOf(null, "WAITING", "IN_PROGRESS", "RESOLVED", "CLOSED")
-        val statusAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, statusOptions)
-        binding?.statusFilterDropdown?.setAdapter(statusAdapter)
-        binding?.statusFilterDropdown?.setOnItemClickListener { _, _, position, _ ->
-            selectedStatus = statusValues[position]
-            applyFilter()
-        }
+    override fun onFiltersApplied(
+        showOnlyMyPosts: Boolean,
+        selectedStatus: String?,
+        selectedCategory: String?,
+        selectedSort: String
+    ) {
+        this.showOnlyMyPosts = showOnlyMyPosts
+        this.selectedStatus = selectedStatus
+        this.selectedCategory = selectedCategory
+        this.selectedSort = selectedSort
+        updateActiveFiltersText()
+        applyFilter()
+    }
 
-        val categoryOptions = listOf("All") + PostUtils.CATEGORY_LABELS
-        val categoryValues = listOf(null) + PostUtils.CATEGORY_VALUES
-        val categoryAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, categoryOptions)
-        binding?.categoryFilterDropdown?.setAdapter(categoryAdapter)
-        binding?.categoryFilterDropdown?.setOnItemClickListener { _, _, position, _ ->
-            selectedCategory = categoryValues[position]
-            applyFilter()
-        }
+    private fun updateActiveFiltersText() {
+        val activeFilters = mutableListOf<String>()
+        if (showOnlyMyPosts) activeFilters.add("My Posts")
+        if (selectedStatus != null) activeFilters.add(
+            when (selectedStatus) {
+                "WAITING" -> "Waiting"
+                "IN_PROGRESS" -> "In Progress"
+                "RESOLVED" -> "Resolved"
+                "CLOSED" -> "Closed"
+                else -> ""
+            }
+        )
+        if (selectedCategory != null) activeFilters.add(
+            selectedCategory!!.lowercase().replaceFirstChar { it.uppercase() }
+        )
+        if (selectedSort != "NEWEST") activeFilters.add(
+            when (selectedSort) {
+                "OLDEST" -> "Oldest"
+                "MOST_COMMENTED" -> "Most Commented"
+                else -> ""
+            }
+        )
 
-        val sortOptions = listOf("Newest", "Oldest", "Most Commented")
-        val sortValues = listOf("NEWEST", "OLDEST", "MOST_COMMENTED")
-        val sortAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, sortOptions)
-        binding?.sortFilterDropdown?.setAdapter(sortAdapter)
-        binding?.sortFilterDropdown?.setOnItemClickListener { _, _, position, _ ->
-            selectedSort = sortValues[position]
-            applyFilter()
+        if (activeFilters.isEmpty()) {
+            binding?.activeFiltersText?.visibility = View.GONE
+        } else {
+            binding?.activeFiltersText?.visibility = View.VISIBLE
+            binding?.activeFiltersText?.text = activeFilters.joinToString(" · ")
         }
     }
 
@@ -136,11 +153,7 @@ class PostFeedFragment : Fragment() {
 
         filteredPosts.addAll(result)
 
-        if (filteredPosts.isEmpty()) {
-            showEmptyState()
-        } else {
-            hideEmptyState()
-        }
+        if (filteredPosts.isEmpty()) showEmptyState() else hideEmptyState()
 
         adapter.posts = filteredPosts
         adapter.notifyDataSetChanged()
@@ -162,12 +175,10 @@ class PostFeedFragment : Fragment() {
     private fun showEmptyState() {
         binding?.emptyStateText?.visibility = View.VISIBLE
         binding?.postsRecyclerView?.visibility = View.GONE
-
-        if (showOnlyMyPosts) {
-            binding?.emptyStateText?.text = "You haven't created any posts yet.\nTap the + button to create your first post!"
-        } else {
-            binding?.emptyStateText?.text = "No posts yet.\nBe the first to post!"
-        }
+        binding?.emptyStateText?.text = if (showOnlyMyPosts)
+            "You haven't created any posts yet.\nTap the + button to create your first post!"
+        else
+            "No posts yet.\nBe the first to post!"
     }
 
     private fun hideEmptyState() {
