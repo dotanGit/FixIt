@@ -38,8 +38,8 @@ class PostRepository private constructor(){
                             time = postLastUpdated
                         }
                     }
-                    Post.lastUpdated = time
                 }
+                Post.lastUpdated = time
             }
         }
     }

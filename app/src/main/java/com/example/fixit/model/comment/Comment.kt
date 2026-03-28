@@ -16,6 +16,7 @@ data class Comment(
     var content: String,
     var timestamp: Long,
     var profileImageUrl: String? = null,
+    var userType: String = "CUSTOMER",
     val lastUpdated: Long? = null
 ) {
 
@@ -32,6 +33,7 @@ data class Comment(
         const val CONTENT_KEY = "content"
         const val TIMESTAMP_KEY = "timestamp"
         const val PROFILE_IMAGE_URL_KEY = "profileImageUrl"
+        const val USER_TYPE_KEY = "userType"
         const val LAST_UPDATED_KEY = "commentLastUpdated"
 
         fun fromJson(json: Map<String, Any?>): Comment {
@@ -42,11 +44,12 @@ data class Comment(
             val content = json[CONTENT_KEY] as String
             val timestamp = json[TIMESTAMP_KEY] as Long
             val profileImageUrl = json[PROFILE_IMAGE_URL_KEY] as String?
+            val userType = json[USER_TYPE_KEY] as? String ?: "CUSTOMER"
 
             val lastUpdatedTimestamp = json[LAST_UPDATED_KEY] as? Timestamp
             val lastUpdatedLong = lastUpdatedTimestamp?.toDate()?.time
 
-            return Comment(id, postId, userId, userName, content, timestamp, profileImageUrl, lastUpdatedLong)
+            return Comment(id, postId, userId, userName, content, timestamp, profileImageUrl, userType, lastUpdatedLong)
         }
     }
 
@@ -59,6 +62,7 @@ data class Comment(
             CONTENT_KEY to content,
             TIMESTAMP_KEY to timestamp,
             PROFILE_IMAGE_URL_KEY to profileImageUrl,
+            USER_TYPE_KEY to userType,
             LAST_UPDATED_KEY to FieldValue.serverTimestamp()
         )
 }

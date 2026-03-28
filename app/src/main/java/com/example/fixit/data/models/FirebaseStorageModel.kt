@@ -4,8 +4,10 @@ import android.content.ContentValues.TAG
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.net.Uri
 import android.util.Log
+import androidx.exifinterface.media.ExifInterface
 import com.google.firebase.storage.FirebaseStorage
 import java.io.ByteArrayOutputStream
 import java.util.UUID
@@ -34,9 +36,12 @@ class FirebaseStorageModel {
                 return
             }
 
+            // Fix rotation based on EXIF data
+            val correctedBitmap = fixImageRotation(context, uri, bitmap)
+
             // Compress bitmap
             val baos = ByteArrayOutputStream()
-            bitmap.compress(Bitmap.CompressFormat.JPEG, quality, baos)
+            correctedBitmap.compress(Bitmap.CompressFormat.JPEG, quality, baos)
             val imageData = baos.toByteArray()
 
             // Create unique filename
@@ -66,6 +71,33 @@ class FirebaseStorageModel {
         } catch (e: Exception) {
             Log.e(TAG, "Exception while uploading image", e)
             callback(null)
+        }
+    }
+
+    private fun fixImageRotation(context: Context, uri: Uri, bitmap: Bitmap): Bitmap {
+        return try {
+            val inputStream = context.contentResolver.openInputStream(uri) ?: return bitmap
+            val exif = ExifInterface(inputStream)
+            inputStream.close()
+
+            val orientation = exif.getAttributeInt(
+                ExifInterface.TAG_ORIENTATION,
+                ExifInterface.ORIENTATION_NORMAL
+            )
+
+            val degrees = when (orientation) {
+                ExifInterface.ORIENTATION_ROTATE_90 -> 90f
+                ExifInterface.ORIENTATION_ROTATE_180 -> 180f
+                ExifInterface.ORIENTATION_ROTATE_270 -> 270f
+                else -> return bitmap
+            }
+
+            val matrix = Matrix()
+            matrix.postRotate(degrees)
+            Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to fix image rotation", e)
+            bitmap
         }
     }
 

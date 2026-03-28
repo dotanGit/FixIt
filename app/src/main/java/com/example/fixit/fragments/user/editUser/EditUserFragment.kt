@@ -8,12 +8,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.example.fixit.base.FragmentUtils.bitmapToUri
+import com.example.fixit.base.FragmentUtils.createImageUri
 import com.example.fixit.base.FragmentUtils.showImageSourceDialog
 import com.example.fixit.base.PostUtils
 import com.example.fixit.databinding.FragmentEditUserBinding
@@ -28,7 +27,21 @@ class EditUserFragment : Fragment() {
     private var newImageUrl: String? = null
     private val viewModel: EditUserViewModel by viewModels()
 
-    private var cameraLauncher: ActivityResultLauncher<Void?>? = null
+    private var cameraImageUri: Uri? = null
+
+    // Camera launcher - must be registered at field level (before STARTED state)
+    private val cameraLauncher = registerForActivityResult(
+        ActivityResultContracts.TakePicture()
+    ) { success ->
+        if (success) {
+            cameraImageUri?.let {
+                selectedImageUri = it
+                showImagePreview(it)
+            }
+        } else {
+            Toast.makeText(requireContext(), "Failed to capture photo", Toast.LENGTH_SHORT).show()
+        }
+    }
 
     // Image picker launcher
     private val imagePickerLauncher = registerForActivityResult(
@@ -46,20 +59,6 @@ class EditUserFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentEditUserBinding.inflate(inflater, container, false)
-
-        cameraLauncher = registerForActivityResult(
-            ActivityResultContracts.TakePicturePreview()
-        ) { bitmap ->
-            bitmap?.let {
-                val uri = bitmapToUri(it, "Profile")
-                selectedImageUri = uri
-                binding?.userAvatar?.setImageBitmap(bitmap)
-            } ?: Toast.makeText(
-                requireContext(),
-                "Failed to capture photo",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
 
         setupClickListeners()
         loadUserInfo()
@@ -125,8 +124,8 @@ class EditUserFragment : Fragment() {
     }
 
     private fun showImageSourceDialog() {
-        val launcher = cameraLauncher ?: return
-        showImageSourceDialog(launcher, imagePickerLauncher)
+        cameraImageUri = createImageUri("Profile")
+        showImageSourceDialog(cameraLauncher, cameraImageUri!!, imagePickerLauncher)
     }
 
 

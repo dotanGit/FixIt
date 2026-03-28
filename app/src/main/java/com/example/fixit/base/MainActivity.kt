@@ -9,6 +9,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.NavOptions
 import androidx.navigation.ui.NavigationUI
 import com.example.fixit.R
 import com.example.fixit.databinding.ActivityMainBinding
@@ -133,7 +134,10 @@ class MainActivity : AppCompatActivity() {
         // Logout from Firebase
         Model.shared.logout()
 
-        // Navigate to login and clear back stack
-        navController?.navigate(R.id.loginFragment)
+        // Navigate to login and clear the entire back stack
+        val navOptions = NavOptions.Builder()
+            .setPopUpTo(R.id.navigation, true)
+            .build()
+        navController?.navigate(R.id.loginFragment, null, navOptions)
     }
 }

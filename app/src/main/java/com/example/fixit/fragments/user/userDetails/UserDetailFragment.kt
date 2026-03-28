@@ -35,7 +35,6 @@ class UserDetailFragment : Fragment() {
         binding = FragmentUserDetailBinding.inflate(inflater, container, false)
         setupRecyclerViews()
         setupClickListeners()
-        loadUserInfo()
         return binding?.root
     }
 

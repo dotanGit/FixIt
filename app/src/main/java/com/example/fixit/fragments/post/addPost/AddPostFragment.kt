@@ -12,12 +12,11 @@ import android.view.MenuInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.example.fixit.base.FragmentUtils.bitmapToUri
+import com.example.fixit.base.FragmentUtils.createImageUri
 import com.example.fixit.base.FragmentUtils.showImageSourceDialog
 import com.example.fixit.base.PostUtils
 import com.example.fixit.databinding.FragmentAddPostBinding
@@ -33,7 +32,21 @@ class AddPostFragment : Fragment() {
     private val profanityViewModel: ProfanityViewModel by viewModels()
 
 
-    private var cameraLauncher: ActivityResultLauncher<Void?>? = null
+    private var cameraImageUri: Uri? = null
+
+    // Camera launcher - must be registered at field level (before STARTED state)
+    private val cameraLauncher = registerForActivityResult(
+        ActivityResultContracts.TakePicture()
+    ) { success ->
+        if (success) {
+            cameraImageUri?.let {
+                selectedImageUri = it
+                showImagePreview(it)
+            }
+        } else {
+            Toast.makeText(requireContext(), "Failed to capture photo", Toast.LENGTH_SHORT).show()
+        }
+    }
 
     // Image picker launcher
     private val imagePickerLauncher = registerForActivityResult(
@@ -51,23 +64,6 @@ class AddPostFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentAddPostBinding.inflate(inflater, container, false)
-
-        cameraLauncher = registerForActivityResult(
-            ActivityResultContracts.TakePicturePreview()
-        ) { bitmap ->
-            bitmap?.let {
-                val uri = bitmapToUri(it, "Post")
-                selectedImageUri = uri
-                binding?.postImagePreview?.let { imageView ->
-                    imageView.visibility = View.VISIBLE
-                    imageView.setImageBitmap(bitmap)
-                }
-            } ?: Toast.makeText(
-                requireContext(),
-                "Failed to capture photo",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
 
         setHasOptionsMenu(true)
         setupStatusDropdown()
@@ -133,8 +129,8 @@ class AddPostFragment : Fragment() {
     }
 
     private fun showImageSourceDialog() {
-        val launcher = cameraLauncher ?: return
-        showImageSourceDialog(launcher, imagePickerLauncher)
+        cameraImageUri = createImageUri("Post")
+        showImageSourceDialog(cameraLauncher, cameraImageUri!!, imagePickerLauncher)
     }
 
 

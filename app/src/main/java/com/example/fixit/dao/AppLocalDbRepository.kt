@@ -6,7 +6,7 @@ import com.example.fixit.model.comment.Comment
 import com.example.fixit.model.post.Post
 import com.example.fixit.model.user.User
 
-@Database(entities = [Post::class, Comment::class, User::class], version = 12)
+@Database(entities = [Post::class, Comment::class, User::class], version = 13)
 abstract class AppLocalDbRepository: RoomDatabase() {
     abstract val postDao: PostDao
     abstract val commentDao: CommentDao

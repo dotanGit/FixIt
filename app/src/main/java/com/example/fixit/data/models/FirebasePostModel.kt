@@ -97,12 +97,17 @@ class FirebasePostModel {
             .whereEqualTo("postId", postId)
             .get()
             .addOnSuccessListener { documents ->
-                for (document in documents){
-                    db.collection("comments")
-                        .document(document.id)
-                        .delete()
+                if (documents.isEmpty) {
+                    completion()
+                    return@addOnSuccessListener
                 }
-                completion()
+                val batch = db.batch()
+                for (document in documents) {
+                    batch.delete(document.reference)
+                }
+                batch.commit()
+                    .addOnSuccessListener { completion() }
+                    .addOnFailureListener { completion() }
             }
             .addOnFailureListener {
                 completion()

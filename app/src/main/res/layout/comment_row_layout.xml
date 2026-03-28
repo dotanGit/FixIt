@@ -18,16 +18,38 @@
 
     <TextView
         android:id="@+id/comment_user_name"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:textSize="14sp"
         android:textStyle="bold"
         android:textColor="?attr/colorOnSurface"
         tools:text="Jane Smith"
-        app:layout_constraintEnd_toStartOf="@+id/comment_timestamp"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintEnd_toStartOf="@+id/comment_user_type_badge"
         app:layout_constraintStart_toEndOf="@+id/comment_user_avatar"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.chip.Chip
+        android:id="@+id/comment_user_type_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:textSize="10sp"
+        android:visibility="gone"
+        style="@style/Widget.Material3.Chip.Assist"
+        app:chipMinHeight="20dp"
+        app:chipMinTouchTargetSize="0dp"
+        app:chipStartPadding="6dp"
+        app:chipEndPadding="6dp"
+        app:ensureMinTouchTargetSize="false"
+        tools:text="Technician"
+        tools:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="@+id/comment_user_name"
+        app:layout_constraintEnd_toStartOf="@+id/comment_timestamp"
+        app:layout_constraintStart_toEndOf="@+id/comment_user_name"
+        app:layout_constraintTop_toTopOf="@+id/comment_user_name" />
 
     <TextView
         android:id="@+id/comment_timestamp"

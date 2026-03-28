@@ -22,16 +22,14 @@ object PostUtils {
         "General",
         "Electrical",
         "Plumbing",
-        "Software",
-        "Other"
+        "Software"
     )
 
     val CATEGORY_VALUES = listOf(
         "GENERAL",
         "ELECTRICAL",
         "PLUMBING",
-        "SOFTWARE",
-        "OTHER"
+        "SOFTWARE"
     )
 
     fun getCategoryValue(selectedLabel: String?): String {
