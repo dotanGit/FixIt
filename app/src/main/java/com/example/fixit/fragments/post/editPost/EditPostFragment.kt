@@ -12,7 +12,6 @@ import android.view.MenuInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -40,7 +39,28 @@ class EditPostFragment : Fragment() {
     private val args: EditPostFragmentArgs by navArgs()
 
 
-    private var cameraLauncher: ActivityResultLauncher<Void?>? = null
+    // Camera launcher - must be registered at field level (before STARTED state)
+    private val cameraLauncher = registerForActivityResult(
+        ActivityResultContracts.TakePicturePreview()
+    ) { bitmap ->
+        bitmap?.let {
+            val uri = bitmapToUri(it, "Post")
+            selectedImageUri = uri
+            imageChanged = true
+            imageRemoved = false
+            binding?.postImagePreview?.let { imageView ->
+                imageView.visibility = View.VISIBLE
+                imageView.setImageBitmap(bitmap)
+            }
+            binding?.changeImageButton?.visibility = View.VISIBLE
+            binding?.changeImageButton?.text = "Change Image"
+            binding?.removeImageButton?.visibility = View.VISIBLE
+        } ?: Toast.makeText(
+            requireContext(),
+            "Failed to capture photo",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
 
     // Image picker launcher
     private val imagePickerLauncher = registerForActivityResult(
@@ -60,28 +80,6 @@ class EditPostFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentEditPostBinding.inflate(inflater, container, false)
-
-        cameraLauncher = registerForActivityResult(
-            ActivityResultContracts.TakePicturePreview()
-        ) { bitmap ->
-            bitmap?.let {
-                val uri = bitmapToUri(it, "Post")
-                selectedImageUri = uri
-                imageChanged = true
-                imageRemoved = false
-                binding?.postImagePreview?.let { imageView ->
-                    imageView.visibility = View.VISIBLE
-                    imageView.setImageBitmap(bitmap)
-                }
-                binding?.changeImageButton?.visibility = View.VISIBLE
-                binding?.changeImageButton?.text = "Change Image"
-                binding?.removeImageButton?.visibility = View.VISIBLE
-            } ?: Toast.makeText(
-                requireContext(),
-                "Failed to capture photo",
-                Toast.LENGTH_SHORT
-            ).show()
-        }
 
         setHasOptionsMenu(true)
 
@@ -197,8 +195,7 @@ class EditPostFragment : Fragment() {
     }
 
     private fun showImageSourceDialog() {
-        val launcher = cameraLauncher ?: return
-        showImageSourceDialog(launcher, imagePickerLauncher)
+        showImageSourceDialog(cameraLauncher, imagePickerLauncher)
     }
 
 
