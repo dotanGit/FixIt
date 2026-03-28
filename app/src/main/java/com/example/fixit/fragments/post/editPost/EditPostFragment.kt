@@ -17,7 +17,7 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
-import com.example.fixit.base.FragmentUtils.bitmapToUri
+import com.example.fixit.base.FragmentUtils.createImageUri
 import com.example.fixit.base.FragmentUtils.showImageSourceDialog
 import com.example.fixit.base.PostUtils
 import com.example.fixit.databinding.FragmentEditPostBinding
@@ -39,27 +39,25 @@ class EditPostFragment : Fragment() {
     private val args: EditPostFragmentArgs by navArgs()
 
 
+    private var cameraImageUri: Uri? = null
+
     // Camera launcher - must be registered at field level (before STARTED state)
     private val cameraLauncher = registerForActivityResult(
-        ActivityResultContracts.TakePicturePreview()
-    ) { bitmap ->
-        bitmap?.let {
-            val uri = bitmapToUri(it, "Post")
-            selectedImageUri = uri
-            imageChanged = true
-            imageRemoved = false
-            binding?.postImagePreview?.let { imageView ->
-                imageView.visibility = View.VISIBLE
-                imageView.setImageBitmap(bitmap)
+        ActivityResultContracts.TakePicture()
+    ) { success ->
+        if (success) {
+            cameraImageUri?.let {
+                selectedImageUri = it
+                imageChanged = true
+                imageRemoved = false
+                showImagePreview(it)
+                binding?.changeImageButton?.visibility = View.VISIBLE
+                binding?.changeImageButton?.text = "Change Image"
+                binding?.removeImageButton?.visibility = View.VISIBLE
             }
-            binding?.changeImageButton?.visibility = View.VISIBLE
-            binding?.changeImageButton?.text = "Change Image"
-            binding?.removeImageButton?.visibility = View.VISIBLE
-        } ?: Toast.makeText(
-            requireContext(),
-            "Failed to capture photo",
-            Toast.LENGTH_SHORT
-        ).show()
+        } else {
+            Toast.makeText(requireContext(), "Failed to capture photo", Toast.LENGTH_SHORT).show()
+        }
     }
 
     // Image picker launcher
@@ -195,7 +193,8 @@ class EditPostFragment : Fragment() {
     }
 
     private fun showImageSourceDialog() {
-        showImageSourceDialog(cameraLauncher, imagePickerLauncher)
+        cameraImageUri = createImageUri("Post")
+        showImageSourceDialog(cameraLauncher, cameraImageUri!!, imagePickerLauncher)
     }
 
 
