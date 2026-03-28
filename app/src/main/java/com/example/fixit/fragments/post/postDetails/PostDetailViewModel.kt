@@ -33,7 +33,8 @@ class PostDetailViewModel : ViewModel() {
                 userName = userProfile?.displayName ?: currentUser.email ?: "Anonymous",
                 content = commentText,
                 timestamp = System.currentTimeMillis(),
-                profileImageUrl = userProfile?.profileImageUrl
+                profileImageUrl = userProfile?.profileImageUrl,
+                userType = userProfile?.userType ?: "CUSTOMER"
             )
             CommentRepository.shared.addComment(comment) {
                 PostRepository.shared.updatePostCommentCount(postId, currentCommentCount + 1) {}

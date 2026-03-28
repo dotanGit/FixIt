@@ -1,5 +1,8 @@
 package com.example.fixit.adapter
 
+import android.content.res.ColorStateList
+import android.view.View
+import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.fixit.R
@@ -13,7 +16,7 @@ class CommentViewHolder(
 
     fun bind(comment: Comment) {
         // Handle user avatar - always visible, fallback to placeholder
-        binding.commentUserAvatar.visibility = android.view.View.VISIBLE
+        binding.commentUserAvatar.visibility = View.VISIBLE
         Glide.with(binding.root.context)
             .load(comment.profileImageUrl)
             .circleCrop()
@@ -23,6 +26,16 @@ class CommentViewHolder(
 
         // Set user name
         binding.commentUserName.text = comment.userName
+
+        // Set user type badge
+        if (comment.userType == "TECHNICIAN") {
+            binding.commentUserTypeBadge.visibility = View.VISIBLE
+            binding.commentUserTypeBadge.text = "Technician"
+            binding.commentUserTypeBadge.chipBackgroundColor = ColorStateList.valueOf("#1565C0".toColorInt())
+            binding.commentUserTypeBadge.setTextColor("#FFFFFF".toColorInt())
+        } else {
+            binding.commentUserTypeBadge.visibility = View.GONE
+        }
 
         // Set timestamp
         binding.commentTimestamp.text = comment.timestamp.toRelativeTimeString()

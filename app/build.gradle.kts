@@ -69,6 +69,7 @@ dependencies {
     implementation(libs.androidx.swiperefreshlayout)
 
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
